@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ShaadiWishlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#fbf6ea;--card:#fffdf7;--ink:#3a1c22;--mut:#7a6a62;--gold:#b8922f;--mar:#7a1230;--line:#e8dcc0;--ok:#2f7d4f;--warn:#9a5b00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1215;--card:#2a1a1f;--ink:#f5ead6;--mut:#b9a99a;--gold:#d9b455;--mar:#e0627f;--line:#4a3339;--warn:#e0a84a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3,.pf{font-family:'Playfair Display',Georgia,serif;margin:0 0 .4em}
+a{color:var(--mar)}
+.wrap{max-width:960px;margin:auto;padding:16px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:2px solid var(--gold);background:var(--card);position:sticky;top:0;z-index:5}
+nav b{font:700 20px 'Playfair Display',Georgia,serif;color:var(--mar)}nav a{text-decoration:none;font-weight:500;margin-left:12px}
+.hero{text-align:center;padding:32px 16px;background:linear-gradient(160deg,#7a1230,#4a0a1c);color:#fbf1d8;border-radius:18px;border:2px solid var(--gold)}
+.hero h1{font-size:32px}.hero p{max-width:540px;margin:8px auto 16px}
+.btn{display:inline-block;background:#7a1230;color:#fff;border:0;border-radius:10px;padding:10px 16px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+.btn.gold{background:var(--gold);color:#2a1a05}.btn.ghost{background:transparent;color:var(--mar);border:1.5px solid var(--mar)}.btn.sm{padding:6px 10px;font-size:12px}.btn.full{display:block;width:100%}
+.hero .btn.ghost{color:#fbf1d8;border-color:#fbf1d8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stack>.card{margin-bottom:10px}
+.img{height:100px;border-radius:10px;background:linear-gradient(135deg,#f3e3b8,#e9c8cf);display:flex;align-items:center;justify-content:center;font-size:48px;margin-bottom:10px}
+.price{color:var(--mar);font-weight:600}.mut{color:var(--mut);font-size:13px}
+.badge{display:inline-block;background:var(--gold);color:#2a1a05;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:600}.badge.ok{background:var(--ok);color:#fff}.badge.no{background:#8a2b2b;color:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0}.tabs button{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:20px;cursor:pointer;font:500 13px Inter,system-ui,sans-serif}.tabs button.on{background:#7a1230;color:#fff;border-color:#7a1230}
+input,select,textarea{width:100%;padding:9px 10px;margin:4px 0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:14px Inter,system-ui,sans-serif}
+label{font-size:12px;font-weight:600;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font:700 20px 'Playfair Display',Georgia,serif;color:var(--mar)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row.sb{justify-content:space-between}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
+.tiers{display:grid;gap:6px;margin-top:8px}.tier{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.note{border-left:4px solid var(--gold);background:var(--card);padding:10px 12px;border-radius:6px;margin:12px 0;font-size:13px}
+.checks{list-style:none;padding:0;margin:8px 0;font-size:13px}
+#m{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}#m.on{display:flex}
+.modal{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:18px;width:100%;max-width:420px;max-height:92vh;overflow:auto}
+.cd{display:flex;gap:10px;justify-content:center;margin-top:10px}.cd div{background:#fff2;border-radius:10px;padding:6px 12px}.cd b{display:block;font:700 22px 'Playfair Display',Georgia,serif}
+.tw{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl td,.tbl th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.demo{background:var(--gold);color:#2a1a05;text-align:center;font-size:12px;padding:4px}
+.brk{word-break:break-all}
+.qrbox{display:flex;justify-content:center;align-items:center;padding:12px;background:#fff;color:#000;border-radius:10px;min-height:120px}
+.qrbox img{max-width:240px;height:auto}
+.fab{position:fixed;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:#7a1230;color:#fff;font-size:24px;cursor:pointer;z-index:15;box-shadow:0 4px 14px #0004}
+.cb{position:fixed;right:16px;bottom:80px;width:min(360px,calc(100vw - 32px));height:min(480px,calc(100vh - 110px));background:var(--card);border:2px solid var(--gold);border-radius:16px;z-index:15;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 30px #0005}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#7a1230;color:#fff}.ch button{background:none;border:0;color:#fff;font-size:16px;cursor:pointer}
+.cl{flex:1;overflow-y:auto;padding:8px 10px}
+.cq{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;border-top:1px solid var(--line)}.cq button{white-space:nowrap;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:4px 10px;font:12px Inter,system-ui,sans-serif;cursor:pointer}
+.cb form{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--line)}.cb form input{margin:0}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:460px;margin:auto;background:#2a1a05;color:#fbf1d8;border:1px solid var(--gold);border-radius:10px;padding:10px 14px;text-align:center;z-index:40;display:none}
+</style></head><body>
+<div class="demo">PROTOTYPE · Sample data · Saved only in this browser</div>
+<div id="app"></div><div id="m"></div><div id="chat"></div><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const TIERS=['Budget','Standard','Premium'];
+const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
+const asin=u=>{try{const x=new URL(u);if(!/^(www\.)?amazon\.in$/i.test(x.hostname)||x.protocol!=='https:')return null;const m=x.pathname.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?:\/|$)/i);return m?m[1].toUpperCase():null}catch(e){return null}};
+const tagged=(a,tag)=>`https://www.amazon.in/dp/${a}?tag=${encodeURIComponent(tag)}`;
+const UPI_RE=/^[\w.\-]{2,}@[a-zA-Z]{2,}$/;
+const upiLink=c=>`upi://pay?pa=${encodeURIComponent(c.upi)}&pn=${encodeURIComponent(c.upiName||c.names)}&cu=INR`;
+
+function seed(){
+ let n=0;const link=()=>`https://www.amazon.in/dp/B0DEMO${String(++n).padStart(4,'0')}`;
+ const idea=(id,name,cat,emoji,t)=>({id,name,cat,emoji,tiers:Object.fromEntries(t.map((x,i)=>[TIERS[i],{model:x[0],price:x[1],link:link(),aff:x[2]}]))});
+ const ideas=[
+  idea('i1','Dinner Set','Kitchen','🍽️',[['18-piece melamine',3499,6],['32-piece opalware',8999,6],['40-piece bone china',16999,6]]),
+  idea('i2','Air Fryer','Kitchen','🍟',[['2 L manual',3299,5],['4.5 L digital',7495,5],['6 L dual basket',13999,5]]),
+  idea('i3','Luggage Set','Travel','🧳',[['2 soft trolleys',6999,6],['3 hard-shell',15999,6],['3 premium polycarbonate',29999,6]]),
+  idea('i4','Smart TV','Home','📺',[['32-inch HD',13999,3],['43-inch 4K',27999,3],['55-inch QLED',54999,3]]),
+  idea('i5','Bedding Set','Home','🛏️',[['Cotton double',2499,7],['King set with duvet',5499,7],['Luxury 8-piece',11999,7]]),
+  idea('i6','Silver Pooja Set','Home','🪔',[['5-piece plated',4999,8],['7-piece silver finish',11999,8],['Pure silver thali set',24999,8]])];
+ const w=(id,cid,idea,tier,status)=>({id,cid,idea,tier,status:status||'open',hide:0});
+ return{v:3,tag:'yourtag-21',me:null,ideas,clicks:{},
+ couples:[
+  {slug:'priya-arjun',names:'Priya & Arjun',date:'2027-02-14',photo:'💍',story:'Met at a college fest in Pune. Eight years and one very long chai later, we are getting married!',upi:'priya.arjun@okhdfcbank',upiName:'Priya Sharma',qrImg:'',addr:''},
+  {slug:'neha-rohan',names:'Neha & Rohan',date:'2027-03-06',photo:'🌸',story:'A Mumbai local train, a shared umbrella and a lifetime of monsoons together.',upi:'',upiName:'',qrImg:'',addr:''}],
+ wl:[w('w1','priya-arjun','i1','Standard'),w('w2','priya-arjun','i2','Standard'),w('w3','priya-arjun','i3','Standard'),w('w4','priya-arjun','i5','Budget','bought'),w('w5','neha-rohan','i4','Standard'),w('w6','neha-rohan','i6','Budget')],
+ buys:[{wid:'w4',name:'Office Gang',date:'2026-12-02',confirmed:false}],
+ notes:[{id:'n1',cid:'priya-arjun',name:'Aunt Meera',amt:5100,msg:'Best wishes, beta!',date:'2026-12-05'}],
+ reqs:[{id:'r1',cid:'priya-arjun',name:'Espresso Machine',link:'https://amzn.in/d/demo',price:18000,cat:'Kitchen',st:'held',why:'Link is not a standard Amazon.in product link. Waiting for the admin to add the affiliate link.',aff:'',checks:[]}]}}
+let S;try{S=JSON.parse(localStorage.getItem('sw3'))}catch(e){}if(!S||S.v!==3)S=seed();
+const save=()=>{try{localStorage.setItem('sw3',JSON.stringify(S))}catch(e){}};
+function resetDemo(){S=seed();tab='';save();go('');render()}
+
+const idea=id=>S.ideas.find(x=>x.id===id),cpl=s=>S.couples.find(c=>c.slug===s),item=id=>S.wl.find(x=>x.id===id);
+const tr=w=>idea(w.idea).tiers[w.tier];
+const buy=id=>S.buys.find(b=>b.wid===id);
+const daysLeft=d=>Math.ceil((new Date(d+'T23:59:59')-Date.now())/864e5);
+/* Every outbound Amazon link is built from the product code + the admin's Associate tag. */
+const aff=w=>{const p=tr(w);if(p.url)return safeUrl(p.url);const a=asin(p.link);return a?tagged(a,S.tag):''};
+function label(w){if(w.status==='bought')return'<span class="badge">Bought · awaiting couple</span>';if(w.status==='received')return'<span class="badge ok">Gift received</span>';return''}
+
+let tab='',lastRoute=null,pay=null,draftQr,adminDraft={};
+function go(h){location.hash=h}
+let toastT;function say(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>e.style.display='none',3500)}
+addEventListener('hashchange',()=>{closeM(true);render()});
+function render(){const h=location.hash.slice(1),a=$('#app');if(h!==lastRoute){if(lastRoute!==null)tab='';lastRoute=h;draftQr=undefined;adminDraft={};scrollTo(0,0)}
+ const nav=`<nav><b>🪔 ShaadiWishlist</b><span><a href="#">Home</a>${S.me?`<a href="#${S.me.role}">Dashboard</a><a href="#" onclick="S.me=null;save();setTimeout(render)">Logout</a>`:`<a href="#login">Login</a>`}</span></nav>`;
+ if(h.startsWith('guest-')){a.innerHTML=guest(h.slice(6));return mkGq(h.slice(6))}
+ if(h==='admin'&&S.me?.role==='admin')return a.innerHTML=nav+admin();
+ if(h==='couple'&&S.me?.role==='couple')return a.innerHTML=nav+couple();
+ if(h==='qr'&&S.me?.role==='couple'){a.innerHTML=nav+qr();return mkqr()}
+ if(['login','admin','couple','qr'].includes(h))return a.innerHTML=nav+login();
+ a.innerHTML=nav+home()}
+function home(){return`<div class="wrap"><div class="hero"><h1>Gift together. Celebrate forever.</h1><p>Couples pick what they need. Guests buy it on Amazon themselves, or send a direct gift by scanning the couple's UPI QR.</p><button class="btn gold" onclick="go('guest-priya-arjun')">View guest page</button> <button class="btn ghost" onclick="go('login')">Login</button></div>
+<h2 style="margin-top:24px">How it works</h2><div class="steps">${[['Admin curates','Each gift idea has Budget, Standard and Premium choices with Amazon.in links.'],['Couple chooses','Picks a tier, or requests any product for the admin to approve.'],['Guests buy','Guests tap Buy on Amazon and pay Amazon directly. No payment is handled here.'],['Or gift directly','Guests can scan the couple\'s UPI QR to send a cash gift.']].map((s,i)=>`<div class="card"><div class="badge">${i+1}</div><h3 style="margin-top:8px">${s[0]}</h3><span class="mut">${s[1]}</span></div>`).join('')}</div><button class="btn sm ghost" onclick="resetDemo()">Reset demo data</button></div>`}
+function login(){return`<div class="wrap" style="max-width:440px"><h2>Demo login</h2><div class="card"><p class="mut">No password in this prototype. The real product needs server-side logins.</p><button class="btn full" onclick="S.me={role:'admin'};save();go('admin');render()">Enter as Admin</button></div><br>${S.couples.map(c=>`<button class="btn ghost full" style="margin-bottom:8px" onclick="S.me={role:'couple',cid:'${c.slug}'};save();go('couple');render()">Enter as ${esc(c.names)}</button>`).join('')}</div>`}
+const tabs=L=>`<div class="tabs">${L.map(x=>`<button class="${(tab||L[0])===x?'on':''}" onclick="tab='${x}';render()">${x}</button>`).join('')}</div>`;
+
+/* ---------- ADMIN ---------- */
+function admin(){const L=['Catalog','Requests','Couples & QR','Earnings'],t=tab||L[0];let b='';
+ if(t==='Couples & QR')b=`<div class="note">Add or replace each couple's payment QR here. Guests see it on the couple's page under "Prefer to gift directly?". Money goes straight to the couple's UPI account. Check the UPI ID with the couple before saving.</div><div class="grid">${S.couples.map(c=>{const img=adminDraft[c.slug]!==undefined?adminDraft[c.slug]:c.qrImg;return`<div class="card"><b>${esc(c.names)}</b> <span class="mut">· <a href="#guest-${c.slug}">guest page</a></span><br><span class="mut">${c.upi||c.qrImg?'<span class="badge ok">QR active</span>':'<span class="badge no">No QR yet</span>'}</span><br><br><label>UPI ID</label><input id="aup_${c.slug}" value="${esc(c.upi)}" placeholder="name@bank"><label>Name on the UPI account</label><input id="aun_${c.slug}" value="${esc(c.upiName)}"><label>Upload the couple's QR image (optional, shown instead of the generated one)</label><input type="file" accept="image/*" onchange="pickQrA('${c.slug}',this)">${img?`<div class="qrbox" style="margin-bottom:10px"><img src="${esc(img)}" alt="QR for ${esc(c.names)}"></div><button class="btn sm ghost" onclick="rmQrA('${c.slug}')">Remove uploaded QR</button><br><br>`:(c.upi?`<p class="mut">A QR will be generated from the UPI ID.</p>`:'')}<button class="btn" onclick="saveCoupleQr('${c.slug}')">Save QR details</button></div>`}).join('')}</div>`;
+ if(t==='Catalog')b=`<div class="card"><h3>Your Amazon Associate tag</h3><p class="mut">Added automatically to every Amazon.in link guests open. Paste a normal product link below and the tagged link is built for you.</p><input id="tg" value="${esc(S.tag)}"><button class="btn sm" onclick="setTag()">Save tag</button></div><br>
+ <div class="card"><h3>Add a gift idea with three choices</h3><div class="three"><div><label>Gift idea name</label><input id="n" placeholder="Mixer Grinder"></div><div><label>Category</label><select id="ct"><option>Home<option>Kitchen<option>Travel<option>Electronics</select></div><div><label>Emoji</label><input id="em" value="🎁" maxlength="4"></div></div><div class="three">${TIERS.map((x,i)=>`<div class="card"><b>${x}</b><br><label>Model</label><input id="md${i}"><label>Price ₹</label><input id="pr${i}" type="number" min="1"><label>Amazon.in product link</label><input id="lk${i}" placeholder="https://www.amazon.in/dp/…"><label>Your commission rate % (for estimates)</label><input id="af${i}" type="number" value="5" min="0"></div>`).join('')}</div><button class="btn" style="margin-top:10px" onclick="addIdea()">Add to catalog</button></div><br><div class="grid">${S.ideas.map(g=>`<div class="card"><div class="img">${esc(g.emoji)}</div><b>${esc(g.name)}</b> <span class="mut">${esc(g.cat)}${g.only?' · couple request':''}</span><div class="tiers">${Object.entries(g.tiers).map(([k,v])=>{const au=v.url?safeUrl(v.url):(asin(v.link)?tagged(asin(v.link),S.tag):'');return`<div class="tier"><span><b>${k}</b><br><span class="mut">${esc(v.model)} · commission ${v.aff}%</span><br>${au?`<a class="mut brk" href="${esc(au)}" target="_blank" rel="noopener sponsored nofollow">${esc(au)}</a>`:'<span class="mut">No affiliate link for this store</span>'}</span><span class="price">${fmt(v.price)}</span></div>`}).join('')}</div></div>`).join('')}</div>`;
+ if(t==='Requests'){const cnt=s=>S.reqs.filter(r=>r.st===s).length;
+  b=`<div class="stats"><div class="stat"><b>${cnt('approved')}</b>Approved</div><div class="stat"><b>${cnt('held')}</b>Held for you</div><div class="stat"><b>${cnt('rejected')}</b>Rejected</div></div><div class="stack">${[...S.reqs].reverse().sort((a,b)=>(b.st==='held')-(a.st==='held')).map(r=>`<div class="card">${reqCard(r)}<div class="mut">From ${esc(cpl(r.cid).names)}</div>${r.st==='held'?`<div style="margin-top:8px"><label>Your affiliate link for this product (https://…)</label><input id="af_${r.id}" placeholder="https://amzn.to/…"><label>Your commission rate % (for estimates)</label><input id="rt_${r.id}" type="number" min="0" value="5"><div class="row"><button class="btn sm" onclick="decide('${r.id}',1)">Approve with this link</button><button class="btn sm ghost" onclick="decide('${r.id}',0)">Reject</button></div></div>`:''}</div>`).join('')||'<p class="mut">No requests yet.</p>'}</div>`}
+ if(t==='Earnings'){const rows=S.buys.map(x=>({x,w:item(x.wid)})).filter(r=>r.w),av=a=>tr(a.w).price*tr(a.w).aff/100,sum=(l,f)=>l.reduce((a,x)=>a+f(x),0);
+  const conf=sum(rows.filter(a=>a.x.confirmed),av),est=sum(rows.filter(a=>!a.x.confirmed),av),clk=Object.values(S.clicks).reduce((a,x)=>a+x,0),cw=S.wl.filter(w=>S.clicks[w.id]);
+  b=`<div class="stats"><div class="stat"><b>${clk}</b>Amazon link clicks</div><div class="stat"><b>${rows.length}</b>Guests said they bought</div><div class="stat"><b>${fmt(est)}</b>Estimated commission</div><div class="stat"><b>${fmt(conf)}</b>Confirmed</div></div>
+  <div class="note">Amazon pays you directly through the Associates programme. Amounts here are estimates from the rates you set. Mark a sale as confirmed once it shows in your Amazon Associates report.</div>
+  <h3>Guest purchases</h3>${rows.length?`<div class="tw"><table class="tbl"><tr><th>Guest<th>Couple<th>Gift<th>Est. commission<th>Status</tr>${rows.map(a=>`<tr><td>${esc(a.x.name)}<td>${esc(cpl(a.w.cid).names)}<td>${esc(idea(a.w.idea).name)} · ${a.w.tier}<td>${fmt(av(a))}<td>${a.x.confirmed?'<span class="badge ok">Confirmed</span>':`<button class="btn sm ghost" onclick="confirmAff('${a.w.id}')">Found in Amazon report</button>`}</tr>`).join('')}</table></div>`:'<p class="mut">None yet.</p>'}
+  <h3 style="margin-top:18px">Clicks by gift</h3>${cw.length?`<div class="tw"><table class="tbl"><tr><th>Couple<th>Gift<th>Clicks</tr>${cw.map(w=>`<tr><td>${esc(cpl(w.cid).names)}<td>${esc(idea(w.idea).name)} · ${w.tier}<td>${S.clicks[w.id]}</tr>`).join('')}</table></div>`:'<p class="mut">No clicks yet. Open a guest page and tap Buy on Amazon.</p>'}`}
+ return`<div class="wrap"><h2>Admin panel</h2>${tabs(L)}${b}</div>`}
+function addIdea(){const name=$('#n').value.trim();if(!name)return say('Enter a gift idea name');const tiers={};for(let i=0;i<3;i++){const price=+$('#pr'+i).value,model=$('#md'+i).value.trim(),a=asin($('#lk'+i).value.trim());if(!(price>0)||!model||!a)return say(TIERS[i]+': add a model, a price and an Amazon.in product link (…/dp/ and 10 characters)');tiers[TIERS[i]]={model,price,link:'https://www.amazon.in/dp/'+a,aff:+$('#af'+i).value||0}}
+ if(!(tiers.Budget.price<tiers.Standard.price&&tiers.Standard.price<tiers.Premium.price))return say('Prices should rise from Budget to Premium');S.ideas.push({id:uid('i'),name,cat:$('#ct').value,emoji:$('#em').value||'🎁',tiers});save();render()}
+function setTag(){const v=$('#tg').value.trim();if(!/^[a-z0-9-]{3,40}$/i.test(v))return say('Use letters, numbers and hyphens');S.tag=v;save();say('Tag saved');render()}
+function confirmAff(id){buy(id).confirmed=true;save();render()}
+
+/* ---------- AUTOMATED CHECKS FOR REQUESTED PRODUCTS (rules only) ---------- */
+function evaluate(r){const a=asin(r.link),checks=[];
+ const banned=/\b(alcohol|wine|whisky|whiskey|beer|vodka|rum|tobacco|cigarettes?|vape|hookah|gun|rifle|pistol|gold (bar|coin|biscuit|bullion))\b/i.test(r.name);
+ const dup=!!a&&S.wl.some(w=>w.cid===r.cid&&asin(tr(w).link)===a);
+ const priceOk=r.price>=500&&r.price<=100000;
+ checks.push(['Amazon.in product link',!!a],['Price between ₹500 and ₹1,00,000',priceOk],['Allowed item type',!banned],['Not already on your wishlist',!dup]);
+ r.checks=checks;r.aff='';
+ if(banned){r.st='rejected';r.why='This item type is not allowed'}else if(dup){r.st='rejected';r.why='Already on your wishlist'}else{r.st='held';r.why=(!a?'Link is not a standard Amazon.in product link. ':'')+(!priceOk?'Price is outside the usual range. ':'')+'Waiting for the admin to add the affiliate link.'}
+ return r}
+function publish(r){const g={id:uid('i'),name:r.name,cat:r.cat,emoji:'🎁',only:r.cid,tiers:{Standard:{model:'Requested product',price:r.price,link:safeUrl(r.link),url:safeUrl(r.aff),aff:r.rate??5}}};S.ideas.push(g);S.wl.push({id:uid('w'),cid:r.cid,idea:g.id,tier:'Standard',status:'open',hide:0})}
+function reqCard(r){return`<div class="row sb"><b>${esc(r.name)} · ${fmt(r.price)}</b><span class="badge ${r.st==='approved'?'ok':r.st==='rejected'?'no':''}">${r.st}</span></div><div class="mut">${esc(r.why)}</div>${r.checks.length?`<ul class="checks">${r.checks.map(c=>`<li>${c[1]?'✅':'⚠️'} ${c[0]}</li>`).join('')}</ul>`:''}<div class="mut brk">Requested link: ${esc(r.link)}</div>${r.aff?`<div class="mut brk">Affiliate link: ${esc(r.aff)}</div>`:''}`}
+function sendReq(){const name=$('#rn').value.trim(),link=$('#rl').value.trim(),price=Math.round(+$('#rp').value);if(!name||!/^https:\/\//i.test(link)||!(price>0))return say('Add a name, a link starting https:// and a price');const r=evaluate({id:uid('r'),cid:S.me.cid,name,link,price,cat:$('#rc').value});S.reqs.push(r);save();say(r.st==='rejected'?r.why:'Sent to the admin for approval');render()}
+function decide(id,ok){const r=S.reqs.find(x=>x.id===id);if(ok){const u=($('#af_'+id).value||'').trim(),rate=+$('#rt_'+id).value;if(!safeUrl(u))return say('Paste your affiliate link, starting with https://');r.aff=u;r.rate=rate>=0?rate:5;r.st='approved';r.why='Approved by admin. Added to the wishlist.';publish(r)}else{r.st='rejected';r.why='Rejected by admin'}save();render()}
+function demoLink(){$('#rn').value='Robot Vacuum';$('#rl').value='https://www.amazon.in/dp/B0DEMO9999';$('#rp').value=18999}
+
+/* ---------- COUPLE ---------- */
+function couple(){const c=cpl(S.me.cid),L=['My wishlist','Browse gifts','Request a product','Direct gifts (QR)','My page'],t=tab||L[0],my=S.wl.filter(w=>w.cid===c.slug);let b='';
+ if(t==='My wishlist'){const taken=my.filter(w=>['bought','received'].includes(w.status)).length,left=daysLeft(c.date);
+  b=`<div class="stats"><div class="stat"><b>${my.length}</b>Gifts on wishlist</div><div class="stat"><b>${taken}</b>Taken by guests</div><div class="stat"><b>${my.length-taken}</b>Still available</div><div class="stat"><b>${Math.max(0,left)}</b>Days to wedding</div></div><a class="btn gold" href="#qr">Share QR and link</a><br><br><div class="grid">${my.map(w=>{const g=idea(w.idea),p=tr(w),bb=buy(w.id);return`<div class="card"><div class="img">${esc(g.emoji)}</div><b>${esc(g.name)}</b><div class="mut">${w.tier} · ${esc(p.model)}</div><div class="price">${fmt(p.price)}</div>${bb?`<p class="mut">${esc(bb.name)} says they bought this${bb.date?' on '+esc(bb.date):''}.</p>`:'<p class="mut">Available on your page.</p>'}${label(w)}
+  ${w.status==='open'&&Object.keys(g.tiers).length>1?`<label>Change choice</label><select onchange="setTier('${w.id}',this.value)">${Object.keys(g.tiers).map(k=>`<option value="${k}" ${k===w.tier?'selected':''}>${k} · ${fmt(g.tiers[k].price)}</option>`).join('')}</select>`:''}
+  <div class="row" style="margin-top:8px">${w.status==='bought'?`<button class="btn sm" onclick="setSt('${w.id}','received')">Confirm received</button><button class="btn sm ghost" onclick="release('${w.id}')">Not received · reopen</button>`:''}${w.status==='open'?`<button class="btn sm ghost" onclick="removeW('${w.id}')">Remove</button><button class="btn sm ghost" onclick="item('${w.id}').hide^=1;save();render()">${w.hide?'Show':'Hide'}</button>`:''}</div></div>`}).join('')||'<p class="mut">Nothing yet. Browse gifts to start.</p>'}</div>`}
+ if(t==='Browse gifts')b=`<p class="mut">Choose one price level for each gift. Guests only see your choice.</p><div class="grid">${S.ideas.filter(g=>!g.only).map(g=>{const has=my.find(w=>w.idea===g.id);return`<div class="card"><div class="img">${esc(g.emoji)}</div><b>${esc(g.name)}</b> <span class="mut">${esc(g.cat)}</span><div class="tiers">${Object.entries(g.tiers).map(([k,v])=>`<div class="tier"><span><b>${k}</b> · <span class="price">${fmt(v.price)}</span><br><span class="mut">${esc(v.model)}</span></span>${has?(has.tier===k?'<span class="badge ok">Chosen</span>':''):`<button class="btn sm" onclick="addW('${g.id}','${k}')">Choose</button>`}</div>`).join('')}</div></div>`}).join('')}</div>`;
+ if(t==='Request a product'){const mine=S.reqs.filter(r=>r.cid===c.slug).reverse();b=`<div class="card"><h3>Paste a product link</h3><p class="mut">Paste any product link. Quick checks run first, then the admin reviews it and adds the gift to your wishlist with their own link.</p><label>Product name</label><input id="rn"><label>Product link</label><input id="rl" placeholder="https://www.amazon.in/dp/…"><label>Price ₹</label><input id="rp" type="number" min="1"><label>Category</label><select id="rc"><option>Home<option>Kitchen<option>Travel<option>Electronics</select><button class="btn" onclick="sendReq()">Send for approval</button> <button class="btn sm ghost" onclick="demoLink()">Fill example</button></div><br><div class="stack">${mine.map(r=>`<div class="card">${reqCard(r)}</div>`).join('')}</div>`}
+ if(t==='Direct gifts (QR)'){const img=draftQr!==undefined?draftQr:c.qrImg,mine=S.notes.filter(n=>n.cid===c.slug).reverse();
+  b=`<div class="card"><h3>Receive gifts directly by UPI</h3><p class="mut">Guests who prefer to send money will see this on your page. Money goes straight from their UPI app to you. This site never touches it.</p>
+  <label>Your UPI ID</label><input id="up" value="${esc(c.upi)}" placeholder="name@bank"><label>Name on your UPI account</label><input id="un" value="${esc(c.upiName)}">
+  <label>Or upload your own UPI QR screenshot (optional, shown instead of the generated one)</label><input id="uq" type="file" accept="image/*" onchange="pickQr(this)">
+  ${img?`<div class="qrbox" style="margin-bottom:10px"><img src="${esc(img)}" alt="Your QR"></div><button class="btn sm ghost" onclick="draftQr='';render()">Remove uploaded QR</button><br><br>`:''}
+  <button class="btn" onclick="saveDirect()">Save</button></div>
+  <h3 style="margin-top:18px">Blessing notes from guests</h3><div class="note">Guests can leave a note after paying. We cannot verify these. Match them with your UPI app or bank statement.</div>${mine.length?`<div class="tw"><table class="tbl"><tr><th>Date<th>Guest<th>Amount<th>Message</tr>${mine.map(n=>`<tr><td>${esc(n.date)}<td>${esc(n.name)}<td>${n.amt?fmt(n.amt):'—'}<td>${esc(n.msg)}</tr>`).join('')}</table></div>`:'<p class="mut">No notes yet.</p>'}`}
+ if(t==='My page')b=`<div class="card"><label>Names</label><input id="cn" value="${esc(c.names)}"><label>Wedding date</label><input id="cd" type="date" value="${c.date}"><label>Emoji</label><input id="cp" value="${esc(c.photo)}" maxlength="4"><label>Story</label><textarea id="cs" rows="3">${esc(c.story)}</textarea><label>Delivery address for gifts (optional, shown publicly on your page)</label><textarea id="ca" rows="2" placeholder="Leave empty if you prefer guests to ask you">${esc(c.addr)}</textarea><button class="btn" onclick="savePage()">Save</button></div>`;
+ return`<div class="wrap"><h2>${esc(c.names)}</h2>${tabs(L)}${b}</div>`}
+function addW(g,k){S.wl.push({id:uid('w'),cid:S.me.cid,idea:g,tier:k,status:'open',hide:0});save();render()}
+function setTier(id,k){const w=item(id);if(w.status==='open')w.tier=k;save();render()}
+function removeW(id){S.wl=S.wl.filter(w=>w.id!==id);save();render()}
+function setSt(id,s){item(id).status=s;save();render()}
+function release(id){S.buys=S.buys.filter(b=>b.wid!==id);item(id).status='open';save();render()}
+function savePage(){const c=cpl(S.me.cid),d=$('#cd').value,n=$('#cn').value.trim();if(!n||!d)return say('Add names and a date');Object.assign(c,{names:n,date:d,photo:$('#cp').value,story:$('#cs').value,addr:$('#ca').value.trim()});save();say('Saved');render()}
+function pickQr(inp){const f=inp.files[0];if(!f)return;if(!/^image\//.test(f.type))return say('Please choose an image');const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,600/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);draftQr=cv.toDataURL('image/jpeg',.85);const keep={up:$('#up').value,un:$('#un').value};render();$('#up').value=keep.up;$('#un').value=keep.un};im.onerror=()=>say('Could not read that image');im.src=r.result};r.readAsDataURL(f)}
+function pickQrA(slug,inp){const f=inp.files[0];if(!f)return;if(!/^image\//.test(f.type))return say('Please choose an image');const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,600/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);adminDraft[slug]=cv.toDataURL('image/jpeg',.85);const keep=S.couples.map(c=>[$('#aup_'+c.slug).value,$('#aun_'+c.slug).value]);render();S.couples.forEach((c,i)=>{$('#aup_'+c.slug).value=keep[i][0];$('#aun_'+c.slug).value=keep[i][1]})};im.onerror=()=>say('Could not read that image');im.src=r.result};r.readAsDataURL(f)}
+function rmQrA(slug){adminDraft[slug]='';const keep=S.couples.map(c=>[$('#aup_'+c.slug).value,$('#aun_'+c.slug).value]);render();S.couples.forEach((c,i)=>{$('#aup_'+c.slug).value=keep[i][0];$('#aun_'+c.slug).value=keep[i][1]})}
+function saveCoupleQr(slug){const c=cpl(slug),u=$('#aup_'+slug).value.trim(),n=$('#aun_'+slug).value.trim();if(u&&!UPI_RE.test(u))return say('UPI ID looks like name@bank');const img=adminDraft[slug]!==undefined?adminDraft[slug]:c.qrImg;if(!u&&!img)return say('Add a UPI ID or upload a QR image');Object.assign(c,{upi:u,upiName:n,qrImg:img});delete adminDraft[slug];save();say('Saved for '+c.names);render()}
+function saveDirect(){const c=cpl(S.me.cid),u=$('#up').value.trim(),n=$('#un').value.trim();if(u&&!UPI_RE.test(u))return say('UPI ID looks like name@bank');const img=draftQr!==undefined?draftQr:c.qrImg;if(!u&&!img)return say('Add a UPI ID or upload a QR image');Object.assign(c,{upi:u,upiName:n,qrImg:img});draftQr=undefined;save();say('Saved. Your guest page now shows the QR.');render()}
+const gl=s=>location.href.split('#')[0]+'#guest-'+s;
+function qr(){const c=cpl(S.me.cid);return`<div class="wrap" style="max-width:420px;text-align:center"><h2>${esc(c.names)}</h2><div class="card"><div id="qrc" class="qrbox"></div><p class="mut brk">${esc(gl(c.slug))}</p><button class="btn" onclick="cp()">Copy link</button> <a class="btn gold" href="#guest-${c.slug}">Preview</a><p class="mut">This QR opens your guest page. In this prototype data stays in this browser, so another phone cannot open your page yet.</p></div></div>`}
+function mkqr(){try{new QRCode($('#qrc'),{text:gl(S.me.cid),width:200,height:200})}catch(e){$('#qrc').textContent='QR code needs an internet connection'}}
+function cp(){const u=gl(S.me.cid),no=()=>say('Copy blocked here. Select the link above.');try{navigator.clipboard.writeText(u).then(()=>say('Copied'),no)}catch(e){no()}}
+function cpText(t){const no=()=>say('Copy blocked here. Select the text.');try{navigator.clipboard.writeText(t).then(()=>say('Copied'),no)}catch(e){no()}}
+
+/* ---------- GUEST ---------- */
+function guest(s){const c=cpl(s);if(!c)return'<div class="wrap">Page not found.</div>';const left=daysLeft(c.date),ws=S.wl.filter(w=>w.cid===s&&!w.hide);
+ const d=new Date(c.date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+ const hasPay=!!(c.upi||c.qrImg);
+ return`<div class="wrap"><div class="hero"><div style="font-size:52px">${esc(c.photo)}</div><h1>${esc(c.names)}</h1><div>${d}</div><p>${esc(c.story)}</p><div class="cd"><div><b>${Math.max(0,left)}</b>days to go</div></div></div>
+ ${c.addr?`<div class="note"><b>Delivery address for gifts:</b><br>${esc(c.addr).replace(/\n/g,'<br>')}</div>`:''}
+ <h2 style="margin-top:20px">Gift wishlist</h2><p class="mut">Tap Buy on Amazon, pay on Amazon, then come back and tell us so nobody buys the same gift twice.</p><div class="grid">${ws.map(w=>{const g=idea(w.idea),p=tr(w),u=aff(w),open=w.status==='open';return`<div class="card"><div class="img">${esc(g.emoji)}</div><b>${esc(g.name)}</b><div class="mut">${esc(p.model)}</div><div class="price">${fmt(p.price)}</div>${open?`${u?`<a class="btn gold full" style="margin-top:8px" href="${esc(u)}" target="_blank" rel="noopener sponsored nofollow" onclick="track('${w.id}')">Buy on Amazon</a>`:'<p class="mut">Link not available for this gift.</p>'}<button class="btn ghost full" style="margin-top:8px" onclick="openBought('${w.id}')">I have bought this</button>`:'<p class="mut">A guest has taken care of this gift.</p><span class="badge ok">Gifted with love</span>'}</div>`}).join('')||'<p class="mut">No gifts listed yet.</p>'}</div>
+ ${hasPay?`<h2 style="margin-top:28px">Prefer to gift directly?</h2><div class="card" style="text-align:center;max-width:380px;margin:auto"><p class="mut">Scan with any UPI app (GPay, PhonePe, Paytm, BHIM) to send a gift straight to ${esc(c.upiName||c.names)}.</p><div class="qrbox" id="gq">${c.qrImg?`<img src="${esc(c.qrImg)}" alt="UPI QR code for ${esc(c.names)}">`:''}</div>${c.upi?`<p style="margin:10px 0 4px"><b class="brk">${esc(c.upi)}</b></p><div class="row" style="justify-content:center"><a class="btn gold sm" href="${esc(upiLink(c))}">Open UPI app</a><button class="btn sm ghost" onclick="cpText('${esc(c.upi)}')">Copy UPI ID</button></div>`:''}<button class="btn full" style="margin-top:12px" onclick="openNote('${c.slug}')">I sent a gift · leave a blessing</button></div>`:''}
+ <p class="mut" style="margin-top:20px">As an Amazon Associate we earn from qualifying purchases. Amazon payments are made on Amazon.in. We never handle your money.</p><a href="#">About ShaadiWishlist</a></div>`}
+function mkGq(s){const c=cpl(s);if(!c||c.qrImg||!c.upi||!$('#gq'))return;try{new QRCode($('#gq'),{text:upiLink(c),width:200,height:200})}catch(e){$('#gq').textContent='QR code needs an internet connection. Use the UPI ID below.'}}
+function track(id){S.clicks[id]=(S.clicks[id]||0)+1;save()}
+function M(h){$('#m').innerHTML=`<div class="modal" role="dialog" aria-modal="true">${h}</div>`;$('#m').classList.add('on')}
+function closeM(quiet){$('#m').classList.remove('on');$('#m').innerHTML='';if(!quiet)render()}
+$('#m').addEventListener('click',e=>{if(e.target.id==='m')closeM()});
+function openBought(id){const w=item(id),p=tr(w),c=cpl(w.cid);M(`<h3>Mark as bought</h3><p><b>${esc(idea(w.idea).name)}</b> · ${esc(p.model)}</p><p class="mut">Tell us once you have bought it on Amazon, so nobody else buys the same gift. ${c.addr?'Use the delivery address shown on the page.':'Ask the couple for the delivery address.'}</p><label>Your name *</label><input id="bn"><button class="btn full" onclick="bought('${id}')">I have bought it</button><button class="btn ghost full" style="margin-top:8px" onclick="closeM()">Cancel</button>`)}
+function bought(id){const n=$('#bn').value.trim(),w=item(id);if(!n)return say('Please enter your name');if(w.status!=='open')return closeM();S.buys.push({wid:id,name:n,date:today(),confirmed:false});w.status='bought';save();M(`<h3>Thank you, ${esc(n)}!</h3><p>The gift is marked as taken. The couple will confirm when it arrives.</p><button class="btn full" onclick="closeM()">Done</button>`)}
+function openNote(slug){M(`<h3>Leave a blessing</h3><p class="mut">Send the money from your UPI app first. This note only tells the couple who it was from.</p><label>Your name *</label><input id="nn"><label>Amount sent ₹ (optional)</label><input id="na" type="number" min="1"><label>Message</label><textarea id="nm" rows="3"></textarea><button class="btn full" onclick="sendNote('${slug}')">Send note</button><button class="btn ghost full" style="margin-top:8px" onclick="closeM()">Cancel</button>`)}
+function sendNote(slug){const n=$('#nn').value.trim();if(!n)return say('Please enter your name');S.notes.push({id:uid('n'),cid:slug,name:n,amt:Math.round(+$('#na').value)||0,msg:$('#nm').value.trim(),date:today()});save();M(`<div style="text-align:center"><div style="font-size:52px">🎉</div><h3>Thank you, ${esc(n)}!</h3><p class="pf" style="font-size:17px;color:var(--mar)">${esc(cpl(slug).names)} are grateful for your blessings.</p><button class="btn full" onclick="closeM()">Done</button></div>`)}
+/* ---------- ASSISTANT (demo: built-in FAQ rules) ----------
+   answer() is the single place to swap in a real AI model later:
+   make it call your server endpoint, which holds the API key. */
+const KB=[
+ [/^\s*(hi|hello|hey|namaste|hii)\b/i,'Namaste! I can explain how the wishlist, Amazon buying, UPI gifts and product approvals work. What would you like to know?'],
+ [/(request|own product|add (a )?(product|gift)|not (in|on) (the )?(catalog|list)|paste)/i,'Couples can request any product from Request a product: paste the link, name and price. After quick checks it goes to the admin. The admin adds their own affiliate link and approves it, and then the gift appears on the wishlist. Nothing is added to your link automatically.'],
+ [/(approve|approval|reject|held|pending)/i,'Every couple request waits for the admin. The admin pastes their affiliate link, sets a commission rate and taps Approve, or rejects it. Banned item types and duplicates are rejected automatically.'],
+ [/(buy|purchase|order|amazon|how (do|to) (i )?(gift|give))/i,'Tap Buy on Amazon on a gift. It opens Amazon in a new tab and you pay Amazon directly. Then come back and tap I have bought this and enter your name, so nobody buys the same gift twice.'],
+ [/(bought|mark|taken|duplicate|twice)/i,'Tapping I have bought this marks the gift as taken on the couple\'s page. The couple confirms when it arrives, or can reopen it if it never does.'],
+ [/(qr|upi|scan|gpay|phonepe|paytm|cash|money|direct)/i,'Guests can scan the couple\'s UPI QR on their page, or tap Open UPI app, to send money straight to the couple. Afterwards they can leave a blessing note. Couples set this up in Direct gifts (QR).'],
+ [/(refund|return|cancel|payment gateway|pay here|card)/i,'This site does not take payments. Amazon orders are paid and refunded through Amazon. UPI gifts go straight to the couple, so refunds for those are between you and the couple.'],
+ [/(commission|earn|affiliate|tag|associate)/i,'The admin earns through Amazon Associates when a guest buys via the admin\'s link. The Earnings tab shows clicks, reported purchases and estimated commission. Confirm a sale once it appears in your Amazon report.'],
+ [/(address|deliver|ship)/i,'Couples can add an optional delivery address under My page. If it is empty, guests should ask the couple before buying.'],
+ [/(tier|budget|standard|premium|price level)/i,'Each gift idea has Budget, Standard and Premium choices. The couple picks one, and guests see only that choice. It can be changed until a guest marks it as bought.'],
+ [/(date|countdown|days|wedding)/i,'The couple sets the wedding date under My page. The guest page shows the countdown.'],
+ [/(login|password|sign in|account)/i,'This prototype uses demo logins with no password. The real product will need proper secure logins.'],
+ [/(share|link|whatsapp|invite)/i,'Couples can open Share QR and link on their dashboard. It gives a QR code and link that open their guest page.'],
+ [/(hide|remove|delete)/i,'Couples can hide or remove a gift from My wishlist, but only while no guest has bought it.'],
+ [/(data|privacy|safe|secure|save)/i,'In this prototype everything is saved only in your browser. A real launch needs a server database and secure logins.'],
+ [/(thank|thanks)/i,'You are welcome! Ask me anything else.']];
+async function answer(q){for(const [re,a] of KB)if(re.test(q))return a;return'I am not sure about that yet. I can help with: buying on Amazon, marking a gift as bought, UPI QR gifts, requesting a product, admin approval, commission and delivery. Try one of those.'}
+let chatOpen=false;const chatLog=[{r:'bot',t:'Hi! I am the ShaadiWishlist assistant (demo). Ask me how anything works.'}];
+const chatBubble=m=>`<div style="display:flex;justify-content:${m.r==='me'?'flex-end':'flex-start'};margin:6px 0"><div style="max-width:85%;padding:8px 11px;border-radius:12px;font-size:13px;background:${m.r==='me'?'#7a1230':'var(--bg)'};color:${m.r==='me'?'#fff':'var(--ink)'};border:1px solid var(--line)">${esc(m.t).replace(/\n/g,'<br>')}</div></div>`;
+function drawChat(){const Q=['How do I buy a gift?','How do UPI gifts work?','How do I request a product?','How does approval work?'];
+ $('#chat').innerHTML=(chatOpen?`<div class="cb" role="dialog" aria-label="Assistant"><div class="ch"><b>🪔 Assistant</b><button onclick="toggleChat()" aria-label="Close">✕</button></div><div class="cl" id="cl">${chatLog.map(chatBubble).join('')}</div><div class="cq">${Q.map(q=>`<button onclick="askChat('${q}')">${q}</button>`).join('')}</div><form onsubmit="return sendChat(event)"><input id="ci" placeholder="Type your question" autocomplete="off"><button class="btn sm">Send</button></form></div>`:'')+`<button class="fab" onclick="toggleChat()" aria-label="Open assistant">${chatOpen?'✕':'💬'}</button>`;
+ const l=$('#cl');if(l)l.scrollTop=l.scrollHeight}
+function toggleChat(){chatOpen=!chatOpen;drawChat();if(chatOpen)$('#ci')?.focus()}
+async function askChat(t){chatLog.push({r:'me',t});drawChat();const a=await answer(t);chatLog.push({r:'bot',t:a});drawChat();$('#ci')?.focus()}
+function sendChat(e){e.preventDefault();const t=$('#ci').value.trim();if(t)askChat(t);return false}
+drawChat();
+render();
+</script></body></html>
